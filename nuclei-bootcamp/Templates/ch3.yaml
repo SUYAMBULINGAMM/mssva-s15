@@ -1,0 +1,30 @@
+id: bola-orders-api
+
+info:
+  name: Broken Object Level Authorization in Orders API
+  author: Suyambulingamm
+  severity: high
+  description: >
+    The Orders API allows access to order objects when any Authorization
+    header is supplied, without verifying user identity or ownership,
+    resulting in Broken Object Level Authorization (BOLA).
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/api/orders/1"
+
+    headers:
+      Authorization: fake-token
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "user"
+          - "item"

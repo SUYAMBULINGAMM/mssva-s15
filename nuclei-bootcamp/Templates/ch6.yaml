@@ -1,0 +1,33 @@
+id: state-machine-bypass-flask
+
+info:
+  name: State Machine Bypass in Flask Application
+  author: Suyambulingam
+  severity: high
+  description: >
+    The application allows access to the commit action without enforcing
+    the required workflow state, resulting in a state machine / business
+    logic bypass.
+  tags: logic,workflow,bypass,owasp-a04
+
+http:
+  - raw:
+      - |
+        GET /init HTTP/1.1
+        Host: {{Hostname}}
+
+      - |
+        GET /commit HTTP/1.1
+        Host: {{Hostname}}
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "extended"
+          - "ops"

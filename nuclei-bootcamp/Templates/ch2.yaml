@@ -1,0 +1,25 @@
+id: path-traversal-flask
+
+info:
+  name: Flask Path Traversal via os.path.join
+  author: Suyambulingamm
+  severity: high
+  description: |
+    Detects a path traversal vulnerability where providing an absolute
+    path starting with the base directory allows reading arbitrary files.
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/download?file=/tmp/files/secret.txt"
+
+    matchers-condition: and
+    matchers:
+    - type: status
+      status:
+        - 200
+
+    - type: word
+      part: body
+      words:
+        - "ELANTHRIYAN_SECRET"
